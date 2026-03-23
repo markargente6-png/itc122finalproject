@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>All in Restaurant</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* BODY */
+body {
+  background: linear-gradient(120deg, #000, #1a1a1a);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.85);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+}
+
+li a {
+  padding: 15px 25px;
+  color: white;
+  text-decoration: none;
+  position: relative;
+  transition: 0.4s;
+}
+
+li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 5px;
+  width: 0%;
+  height: 2px;
+  background: #ffb400;
+  transition: 0.4s;
+}
+
+li a:hover::after {
+  width: 100%;
+}
+
+/* HERO SECTION */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 90px;
+  height: 100vh;
+}
+
+.hero-text {
+  max-width: 50%;
+  animation: fadeSlide 1.5s ease;
+}
+
+.hero-text h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+}
+
+.hero-text p {
+  font-size: 18px;
+  color: #ccc;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+.hero-img img{
+    width:700px;
+    animation: float 3s ease-in-out infinite;
+}
+
+
+@keyframes slideLeft{
+    from{
+        transform:translateX(-100px);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+@keyframes float{
+    0%{ transform:translateY(0); }
+    50%{ transform:translateY(-15px); }
+    100%{ transform:translateY(0); }
+}
+
+
+.hero-text p{
+    font-size:18px;
+    color:#ccc;
+    margin-bottom:30px;
+    line-height:1.6;
+}
+
+/* BUTTON */
+.btn {
+  background: #ffb400;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 30px;
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  z-index: 10;
+  transition: 0.4s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(255, 180, 0, 0.4);
+}
+
+/* SECTIONS */
+section {
+  padding: 70px;
+  text-align: center;
+  animation: fadeUp 1.5s ease;
+}
+
+/* MENU */
+.menu-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* CARD */
+.card {
+  background: #1c1c1c;
+  border-radius: 20px;
+  width: 250px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+  transition: 0.4s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 1px;
+  background: linear-gradient(45deg, transparent, #ffb400, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box,
+                 linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.card-content h3 {
+  margin-bottom: 10px;
+}
+
+.card-content p {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.price {
+  margin-top: 10px;
+  color: #ffb400;
+  font-weight: bold;
+}
+
+/* FORM */
+#reservation-form-home {
+  display: none;
+  max-width: 820px;
+
+  margin: 20px auto;
+  background: #1c1c1c;
+  padding: 20px;
+  border-radius: 25px;
+}
+#reservation-form-home {
+  background: rgba(28, 28, 28, 0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 20px rgba(255, 180, 0, 0.3);
+}
+
+#reservation-form-home input {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+}
+
+#reservation-form-home input:focus {
+  outline: 2px solid #ffb400;
+}
+
+#reservation-form-home button {
+ width: auto;
+  padding: 10px 20px;
+}
+
+/* REMOVE BUTTON */
+.remove-btn {
+  background: #ff4d4d;
+  color: white;
+  padding: 2px 6px;
+  border: none;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+/* CART ICON */
+#cart-icon {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ffb400;
+  color: black;
+  padding: 10px 15px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 9999;
+}
+
+/* ANIMATIONS */
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* BEST SELLER TAG */
+.best-seller::after {
+  content: "Best Seller";
+  position: absolute;
+  top: 10px;
+  left: -40px;
+  background: #ffb400;
+  color: black;
+  padding: 5px 50px;
+  font-size: 12px;
+  font-weight: bold;
+  transform: rotate(-35deg);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+/* SPECIAL HOVER GLOW */
+.best-seller:hover {
+  box-shadow: 0 0 25px rgba(255, 180, 0, 0.7);
+  transform: translateY(-12px) scale(1.03);
+}
+
+/* IMAGE POP EFFECT */
+.best-seller:hover img {
+  transform: scale(1.15) rotate(2deg);
+}
+
+/* TEXT GLOW ANIMATION */
+.best-seller:hover h3 {
+  color: #ffb400;
+  text-shadow: 0 0 10px rgba(255,180,0,0.8);
+}
+
+/* SUBTLE PULSE ANIMATION */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px rgba(255,180,0,0.3); }
+  50% { box-shadow: 0 0 25px rgba(255,180,0,0.8); }
+  100% { box-shadow: 0 0 10px rgba(255,180,0,0.3); }
+}
+
+.best-seller {
+  animation: pulseGlow 2.5s infinite;
+}
+</style>
+</head>
+<body>
+
+<div id="cart-icon">🛒 <span id="cart-count">0</span></div>
+
+<ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#activity">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+</ul>
+
+<div class="hero" id="home">
+    <div class="hero-text">
+        <div id="reservation-form-home">
+            <h2>Table Reservation</h2>
+            <form id="reservation-form-home-form">
+                <input type="text" id="res-name" placeholder="Your Name" required><br>
+                <input type="email" id="res-email" placeholder="Email" required><br>
+                <input type="tel" id="res-phone" placeholder="Phone Number" required><br>
+                <input type="date" id="res-date" required><br>
+                <input type="time" id="res-time" required><br>
+                <input type="number" id="res-people" placeholder="Number of People" min="1" required><br>
+                <button type="submit" class="btn">Confirm Reservation</button>
+                <button type="button" class="btn remove-btn" id="cancel-reservation-home">Cancel</button>
+            </form>
+			<h2 style="text-align:center; margin-top:20px;">Reservations</h2>
+            <div id="reservation-list"></div>
+        </div>
+        <h1>All in Restaurant</h1>
+        <p>Welcome to our restaurant’s online home, where great food meets comfort. Enjoy delicious meals made with care—fast, flavorful, and satisfying.</p>
+        <button class="btn" id="open-reservation-home">Reserve Table</button>
+        <a href="#activity"><button class="btn">Order Now</button></a>
+    </div>
+    <div class="hero-img"><img src="sandwich.jpg" alt="Sandwich"></div>
+</div>
+
+<section id="activity">
+    <h1>Our Menu</h1>
+    <p>Delicious meals and drinks waiting for you!</p>
+    <div class="menu-container">
+
+        <!-- ALL MENU ITEMS -->
+		
+		<div class="card">
+            <img src="Hot Caramel Macchiato.jfif" alt="Coffee">
+            <div class="card-content">
+                <h3>Hot Caramel Macchiato</h3>
+                <p>Sweet and warm drink</p>
+                <div class="price">120 pesos</div>
+                <button class="btn add-btn" data-name="Hot Caramel Macchiato" data-price="80">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="dark chocolate mocha.jfif" alt="Coffee">
+            <div class="card-content">
+                <h3>Dark Chocolate Mocha</h3>
+                <p>Caffeine in the morning</p>
+                <div class="price">120 pesos</div>
+                <button class="btn add-btn" data-name="Dark Chocolate Mocha" data-price="120">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="coffee2.png" alt="Coffee">
+            <div class="card-content">
+                <h3>Capuccino</h3>
+                <p>Caffeine in the morning</p>
+                <div class="price">80 pesos</div>
+                <button class="btn add-btn" data-name="Capuccino" data-price="80">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="choco.jpg" alt="Hot Chocolate">
+            <div class="card-content">
+                <h3>Hot Chocolate</h3>
+                <p>Sweet and warm drink</p>
+                <div class="price">67 pesos</div>
+                <button class="btn add-btn" data-name="Hot Chocolate" data-price="67">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="cold drink.jfif" alt="Iced Tea">
+            <div class="card-content">
+                <h3>Iced Tea</h3>
+                <p>Cold and refreshing tea drink</p>
+                <div class="price">70 pesos</div>
+                <button class="btn add-btn" data-name="Iced Tea" data-price="70">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="Strawberry Drink.jfif" alt="Iced Tea">
+            <div class="card-content">
+                <h3>Strawberry Drink</h3>
+                <p>Cold and refreshing tea drink</p>
+                <div class="price">80 pesos</div>
+                <button class="btn add-btn" data-name="Strawberry Drink" data-price="80">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="Spring Blue Mojito.jfif" alt="Iced Tea">
+            <div class="card-content">
+                <h3>Spring Blue Mojito</h3>
+                <p>Cold and refreshing tea drink</p>
+                <div class="price">100 pesos</div>
+                <button class="btn add-btn" data-name="Spring Blue Mojito" data-price="100">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+		
+            <img src="Orange Drink.jfif" alt="Iced Tea">
+            <div class="card-content">
+                <h3>Orange Drink</h3>
+                <p>Cold and refreshing tea drink</p>
+                <div class="price">60 pesos</div>
+                <button class="btn add-btn" data-name="Orange Tea" data-price="60">Add to Cart</button>
+            </div>
+        </div>
+		
+        <div class="card">
+            <img src="pizza.jpg" alt="Pizza">
+            <div class="card-content">
+                <h3>Delicious Pizza</h3>
+                <p>Freshly baked pizza with premium toppings.</p>
+                <div class="price">250 pesos</div>
+                <button class="btn add-btn" data-name="Pizza" data-price="250">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="burger.jpg" alt="Burger">
+            <div class="card-content">
+                <h3>Delicious Burger</h3>
+                <p>Juicy burger with cheese and fresh veggies.</p>
+                <div class="price">99 pesos</div>
+                <button class="btn add-btn" data-name="Burger" data-price="99">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="sand2.jpg" alt="Sandwich">
+            <div class="card-content">
+                <h3>Sandwich</h3>
+                <p>Delicious packed sandwich</p>
+                <div class="price">85 pesos</div>
+                <button class="btn add-btn" data-name="Sandwich" data-price="85">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="fries.jpg" alt="Fries">
+            <div class="card-content">
+                <h3>French Fries</h3>
+                <p>Crispy hot fries</p>
+                <div class="price">50 pesos</div>
+                <button class="btn add-btn" data-name="Fries" data-price="50">Add to Cart</button>
+            </div>
+        </div>	
+		
+		
+		<div class="card">
+            <img src="chicken.jpg" alt="Chicken">
+            <div class="card-content">
+                <h3>Roasted Chicken</h3>
+                <p>Specializes in high-quality roasted and flavarful Chicken</p>
+                <div class="price">399 pesos</div>
+                <button class="btn add-btn" data-name="Roasted Chicken" data-price="399">Add to Cart</button>
+            </div>
+        </div>
+		
+		
+		<div class="card">
+            <img src="chicken2.jpg" alt="Fried Chicken">
+            <div class="card-content">
+                <h3>Fried Chicken</h3>
+                <p>Finger-Lickin’ Chicken Start your Craving! </p>
+                <div class="price">299 pesos</div>
+                <button class="btn add-btn" data-name="Fried Chicken" data-price="299">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="Shanghai.jpg" alt="Shanghai">
+            <div class="card-content">
+                <h3>Shanghai</h3>
+                <p>Crispy outside, juicy inside—perfect in every bite. </p>
+                <div class="price">199 pesos</div>
+                <button class="btn add-btn" data-name="Shanghai" data-price="399">Add to Cart</button>
+            </div>
+        </div>
+		
+        <div class="card">
+            <img src="spag.jpg" alt="Spaghetti">
+            <div class="card-content">
+                <h3>Spaghetti</h3>
+                <p>Saucy and savory spaghetti</p>
+                <div class="price">99 pesos</div>
+                <button class="btn add-btn" data-name="Spaghetti" data-price="99">Add to Cart</button>
+            </div>
+        </div>
+		
+		<div class="card">
+            <img src="carbonara.jpg" alt="Carbonara">
+            <div class="card-content">
+                <h3>Carbonara</h3>
+                <p>Creamy carbonara</p>
+                <div class="price">159 pesos</div>
+                <button class="btn add-btn" data-name="Carbonara" data-price="159">Add to Cart</button>
+            </div>
+        </div>
+
+		
+		<div class="card">
+            <img src="icecream.jpg" alt="Ice cream">
+            <div class="card-content">
+                <h3>Ice Cream</h3>
+                <p>Specialized and delicous frozen dessert</p>
+                <div class="price">99 pesos</div>
+                <button class="btn add-btn" data-name="Ice Cream" data-price="99">Add to Cart</button>
+            </div>
+		</div>
+		
+		<div class="card">
+            <img src="cake.jpg" alt="Cake">
+            <div class="card-content">
+                <h3>Cake</h3>
+                <p>Delicious sweet and fluffy cake</p>
+                <div class="price">139 pesos</div>
+                <button class="btn add-btn" data-name="Cake" data-price="139">Add to Cart</button>
+            </div>
+        </div>
+		
+			<div class="card">
+            <img src="cake2.jpg" alt="Rasberry Cake">
+            <div class="card-content">
+                <h3>Rasberry Cake</h3>
+                <p>Sweet and Fruty Flavored cake</p>
+                <div class="price">167 pesos</div>
+                <button class="btn add-btn" data-name="Rasberry Cake" data-price="167">Add to Cart</button>
+            </div>
+        </div>
+		
+			<div class="card best-seller">
+            <img src="dubai.jpg" alt="Dubai Chewy Cookie">
+            <div class="card-content">
+                <h3>Dubai Chewy Cookie</h3>
+                <p>A viral, no baked Delicous Dessert</p>
+                <div class="price">199 pesos</div>
+                <button class="btn add-btn" data-name="Dubai Chewy Cookie" data-price="199">Add to Cart</button>
+            </div>
+        </div>
+
+			<div class="card best-seller">
+            <img src="ilocos.jpg" alt="Ilocos Empanada">
+            <div class="card-content">
+                <h3>Ilocos Empanada</h3>
+                <p>A famous Filipino deep fried savory pastry</p>
+                <div class="price">79 pesos</div>
+                <button class="btn add-btn" data-name="Ilocos Empanada" data-price="79">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h1>Contact Us</h1>
+    <p><a href = https://www.facebook.com/share/1XBF4Hn684/>Facebook: Mark Argente</a> | Phone: 0912-345-6789</p>
+    <p><a href = https://www.facebook.com/share/1BvniRumjg/>Facebook: Jaenord Diones</a> | Phone: 0912-345-6789</p>
+    <p><a href = https://www.facebook.com/share/1HnD29rt4F/>Facebook: Yuan Manuel Pedayo</a> | Phone: 0912-345-6789</p>
+</section>
+
+<script>
+// ===== CART =====
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartCount = document.getElementById("cart-count");
+
+function updateCartCount() { cartCount.textContent = cart.length; }
+function saveCart() { localStorage.setItem("cart", JSON.stringify(cart)); updateCartCount(); }
+
+document.querySelectorAll(".add-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+        const name = btn.dataset.name;
+        const price = parseInt(btn.dataset.price);
+        cart.push({name, price});
+        saveCart();
+        alert(`${name} added to cart!`);
+    });
+});
+
+document.getElementById("cart-icon").addEventListener("click", () => {
+    window.location.href = "cart.html";
+});
+
+// ===== RESERVATION =====
+const reservationForm = document.getElementById("reservation-form-home");
+const openResBtn = document.getElementById("open-reservation-home");
+const cancelResBtn = document.getElementById("cancel-reservation-home");
+const reservationFormHTML = document.getElementById("reservation-form-home-form");
+
+openResBtn.addEventListener("click", () => {
+    reservationForm.style.display="block";
+    window.scrollTo({top: reservationForm.offsetTop-20, behavior:"smooth"});
+});
+
+cancelResBtn.addEventListener("click", () => { reservationForm.style.display="none"; });
+
+reservationFormHTML.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const name = document.getElementById("res-name").value;
+    const email = document.getElementById("res-email").value;
+    const phone = document.getElementById("res-phone").value;
+    const date = document.getElementById("res-date").value;
+    const time = document.getElementById("res-time").value;
+    const people = document.getElementById("res-people").value;
+
+    const data = {
+        name,
+        email,
+        phone,
+        date,
+        time,
+        people
+    };
+
+    let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+    reservations.push(data);
+    localStorage.setItem("reservations", JSON.stringify(reservations));
+
+    displayReservations();
+
+    alert("Reservation Confirmed!");
+
+    reservationFormHTML.reset();
+    reservationForm.style.display="none";
+});
+function displayReservations() {
+    let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+    let container = document.getElementById("reservation-list");
+
+    container.innerHTML = "";
+
+    reservations.forEach((res, index) => {
+        let div = document.createElement("div");
+        div.style.background = "#222";
+        div.style.padding = "10px";
+        div.style.margin = "10px";
+        div.style.borderRadius = "10px";
+        div.style.position = "relative";
+
+        div.innerHTML = `
+    <strong>${res.name}</strong>
+    <button class="remove-btn" style="float:right;" onclick="deleteReservation(${index})">X</button><br>
+    ${res.email}<br>
+    ${res.phone}<br>
+    ${res.date} - ${res.time}<br>
+    People: ${res.people}
+`;
+
+        container.appendChild(div);
+    });
+}
+function deleteReservation(index) {
+    let reservations = JSON.parse(localStorage.getItem("reservations")) || [];
+
+    // remove specific item
+    reservations.splice(index, 1);
+
+    // save ulit
+    localStorage.setItem("reservations", JSON.stringify(reservations));
+
+    // refresh display
+    displayReservations();
+}
+// INITIAL CART COUNT
+updateCartCount();
+
+// INITIAL CART COUNT
+updateCartCount();
+</script>
+
+</body>
+</html>

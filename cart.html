@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Your Cart</title>
+<style>
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 { margin-top: 30px; }
+
+#cart-list { margin-top: 30px; }
+
+.item {
+    background: #222;
+    margin: 10px auto;
+    padding: 15px;
+    width: 50%;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 🔥 UNIVERSAL BUTTON STYLE (buttons + links) */
+button,
+.footer-nav a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #1c1c1c;
+    color: white;
+    border: 1px solid gold;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin: 10px;
+}
+
+/* 🔥 HOVER EFFECT (same lahat) */
+button:hover,
+.footer-nav a:hover {
+    background: gold;
+    color: black;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+}
+
+/* REMOVE BUTTON (special red) */
+.remove {
+    background: red;
+    border: none;
+    color: white;
+}
+
+/* BUY BUTTON (highlighted) */
+.buy {
+    background: gold;
+    color: black;
+}
+
+/* BACK BUTTON */
+.back {
+    background: #333;
+}
+
+/* FOOTER NAV CONTAINER */
+.footer-nav {
+    margin-top: 30px;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🛒 Your Cart</h1>
+
+<div id="cart-list"></div>
+
+<h2>Total: ₱<span id="total">0</span></h2>
+
+<button class="buy" onclick="buyAll()">Buy All</button>
+<br>
+<button class="back" onclick="goBack()">⬅ Back</button>
+
+<div class="footer-nav">
+    <a href="index.html#activity">View Menu</a>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let total = 0;
+
+const cartList = document.getElementById("cart-list");
+const totalDisplay = document.getElementById("total");
+
+function displayCart() {
+    cartList.innerHTML = "";
+    total = 0;
+
+    if (cart.length === 0) {
+        cartList.innerHTML = "<p>Your cart is empty!</p>";
+    }
+
+    cart.forEach((item, index) => {
+        total += item.price;
+
+        const div = document.createElement("div");
+        div.classList.add("item");
+
+        div.innerHTML = `
+            <span>${item.name} - ₱${item.price}</span>
+            <button class="remove" onclick="removeItem(${index})">Cancel</button>
+        `;
+
+        cartList.appendChild(div);
+    });
+
+    totalDisplay.textContent = total;
+}
+
+function removeItem(index) {
+    if (index >= 0 && index < cart.length) {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        displayCart();
+    }
+}
+
+function buyAll() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let summary = "You bought:\n";
+    cart.forEach(item => summary += `- ${item.name} - ₱${item.price}\n`);
+    summary += `\nTotal: ₱${total}`;
+
+    if (confirm(summary + "\n\nProceed to buy?")) {
+        alert("Thank you for your purchase!");
+        cart = [];
+        localStorage.removeItem("cart");
+        displayCart();
+    }
+}
+
+function goBack() {
+    window.location.href = "index.html";
+}
+
+// Display cart on page load
+displayCart();
+</script>
+
+</body>
+</html>
